@@ -1,0 +1,53 @@
+{
+    "colors": {
+        "primary": "#b8b8b8",
+        "secondary": "#2ecc71",
+        "background": "#37598B",
+        "text": "#edebeb",
+        "button": "#048ede",
+        "button_hover": "#0299f0",
+        "save_btn_bg": "#048ede",
+        "save_btn_bg_hover": "#0295eb",
+        "danger_btn": "#dc3545",
+        "danger_btn_hover": "#f03a4b"
+    },
+    "glassmorphism": {
+        "background_color": "rgba(255, 255, 255, 30)",
+        "border": "1px solid rgba(255, 255, 255, 80)",
+        "border_radius": "20px"
+    },
+    "fonts": {
+        "poppins_black": "fonts\\poppins\\Poppins-Black.ttf",
+        "poppins_black_italic": "fonts\\poppins\\Poppins-BlackItalic.ttf",
+        "poppins_bold": "fonts\\poppins\\Poppins-Bold.ttf",
+        "poppins_extrabold": "fonts\\poppins\\Poppins-ExtraBold.ttf",
+        "poppins_bolditalic": "fonts\\poppins\\Poppins-BoldItalic.ttf",
+        "poppins_extrabold_italic": "fonts\\poppins\\Poppins-ExtraBoldItalic.ttf",
+        "poppins_italic": "fonts\\poppins\\Poppins-Italic.ttf",
+        "poppins_light": "fonts\\poppins\\Poppins-Light.ttf",
+        "poppins_light_italic": "fonts\\poppins\\Poppins-LightItalic.ttf",
+        "poppins_medium": "fonts\\poppins\\Poppins-Medium.ttf",
+        "poppins_medium_italic": "fonts\\poppins\\Poppins-MediumItalic.ttf",
+        "poppins": "fonts\\poppins\\Poppins-Regular.ttf",
+        "poppins_semibold": "fonts\\poppins\\Poppins-SemiBold.ttf",
+        "poppins_semibold_italic": "fonts\\poppins\\Poppins-SemiBoldItalic.ttf",
+        "poppins_thin": "fonts\\poppins\\Poppins-Thin.ttf",
+        "poppins_thin_italic": "fonts\\poppins\\Poppins-ThinItalic.ttf",
+        "poppins_bold_italic": "fonts\\poppins\\Poppins-BoldItalic.ttf"
+    },
+    "change": {
+        "n/a":1,
+        "dirham":170,
+        "yuan":90
+    },
+    "transport_cost": {
+        "dubai": 8000,
+        "chine": 0,
+        "autres": 0
+    },
+    "tva": {
+        "dubai": 5,
+        "chine": 15,
+        "autres": 0
+    }
+}
