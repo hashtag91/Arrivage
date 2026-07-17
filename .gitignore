@@ -1,4 +1,30 @@
+# Environnement virtuel
 env/
+venv/
+.venv/
 build/
 dist/
 logs/
+
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Fichiers de build
+build/
+dist/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Base SQLite (à adapter selon ton projet)
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# Variables d'environnement
+.env
