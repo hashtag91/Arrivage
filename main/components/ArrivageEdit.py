@@ -4,7 +4,7 @@ from main.utils.DbOperation import DBOperation
 from main.components.CategoryCombo import CategoryCombo
 from main.config import load_font
 from logger_config import logger
-from resource import resource_path
+from resource import resource_path # type: ignore
 
 
 class ArrivageEdit(QDialog):

@@ -5,7 +5,6 @@ from PyQt6.QtCore import Qt, QLockFile, QDir
 from time import sleep
 import sys
 from dotenv import load_dotenv
-import os
 from logger_config import logger
 from main.utils.db import DatabaseManager
 from resource import resource_path

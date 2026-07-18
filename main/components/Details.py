@@ -1,14 +1,13 @@
 import os
-from PyQt6.QtWidgets import QDialog, QTableWidget, QVBoxLayout, QToolButton, QHBoxLayout, QLabel
-from PyQt6.QtWidgets import QAbstractItemView, QHeaderView, QTableWidgetItem
+from PyQt6.QtWidgets import QDialog, QVBoxLayout, QToolButton, QHBoxLayout, QLabel
+from PyQt6.QtWidgets import QHeaderView, QTableWidgetItem
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtGui import QCursor, QFont, QIcon
 from main.components.Note import NoteWin
 from main.formulaire.Delivery import Delivery
 from main.utils.DbOperation import DBOperation
-from logger_config import logger
 from resource import resource_path
-from main.config import (BACKGROUND_COLOR, GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, load_font, )
+from main.config import (BACKGROUND_COLOR, GLASSMORPHISM_BACKGROUND_COLOR, load_font, )
 from main.components.Table import TableComponent
 
 class Details(QDialog):

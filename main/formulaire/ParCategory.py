@@ -1,6 +1,6 @@
-from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QToolButton, QComboBox
-from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtGui import QFont, QIcon
+from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QToolButton, QComboBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon
 from resource import resource_path
 from pathlib import Path
 from main.utils.DbOperation import DBOperation

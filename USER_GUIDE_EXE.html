@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide utilisateur - Mon Arrivage (.exe)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fb; color: #1e293b; margin: 0; padding: 0; }
+    .container { max-width: 980px; margin: 0 auto; padding: 2rem; background: #ffffff; box-shadow: 0 0 28px rgba(20, 40, 80, 0.08); }
+    h1, h2, h3 { color: #0f172a; }
+    p, li { line-height: 1.7; }
+    ul { margin: 0 0 1rem 1.5rem; }
+    pre { background: #eff6ff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    code { background: #e2e8f0; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    .note { background: #e0f2fe; border-left: 4px solid #0ea5e9; padding: 1rem; margin: 1rem 0; }
+    .section { margin-bottom: 2rem; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Guide utilisateur — Mon Arrivage (.exe)</h1>
+    <p>Ce guide est destiné aux utilisateurs finaux de l’application Mon Arrivage distribuée sous forme de fichier exécutable Windows (.exe).</p>
+
+    <div class="section">
+      <h2>1 — Présentation</h2>
+      <p>Mon Arrivage est une application desktop conçue pour suivre les arrivages de marchandises, gérer les catégories de produits, saisir les articles et afficher des rapports de livraison.</p>
+      <p>La version <strong>.exe</strong> s’installe ou se lance sans avoir besoin de Python ni de configuration technique avancée.</p>
+    </div>
+
+    <div class="section">
+      <h2>2 — Prérequis</h2>
+      <ul>
+        <li>Windows 10 ou supérieur.</li>
+        <li>Accès en écriture au dossier utilisateur pour stocker les données et les images.</li>
+        <li>Fichier exécutable de l’application, généralement <code>Mon Arrivage.exe</code> ou similaire.</li>
+      </ul>
+      <p>Aucune installation de Python n’est requise pour l’utilisateur final lorsque l’application est distribuée sous forme d’exécutable.</p>
+    </div>
+
+    <div class="section">
+      <h2>3 — Comment lancer l’application</h2>
+      <ol>
+        <li>Ouvrez l’Explorateur Windows.</li>
+        <li>Allez dans le dossier contenant le fichier <code>Mon Arrivage.exe</code>.</li>
+        <li>Double-cliquez sur <code>Mon Arrivage.exe</code>.</li>
+      </ol>
+      <p>Au démarrage, l’application affiche un écran de chargement puis la fenêtre principale.</p>
+      <div class="note">
+        <strong>Important :</strong> si un message indique qu’une autre instance est déjà ouverte, fermez l’application existante avant de relancer l’exécutable.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>4 — Interface principale</h2>
+      <p>La fenêtre principale comprend :</p>
+      <ul>
+        <li>Une barre de menu en haut avec les rubriques <strong>Categories</strong>, <strong>Arrivage</strong>, <strong>Rapports</strong> et <strong>Aide</strong>.</li>
+        <li>Un panneau de sélection de catégorie avec une liste déroulante.</li>
+        <li>Une liste des arrivages pour la catégorie sélectionnée.</li>
+        <li>Un tableau des articles liés à l’arrivage sélectionné.</li>
+        <li>Des boutons d’action pour ajouter, modifier ou supprimer des éléments.</li>
+      </ul>
+      <p>L’interface est organisée pour que l’utilisateur puisse travailler par catégorie puis par arrivage.</p>
+    </div>
+
+    <div class="section">
+      <h2>5 — Première utilisation</h2>
+      <p>Puisque l’application conserve les données localement, suivez ces étapes dès la première utilisation :</p>
+      <ol>
+        <li>Sélectionnez ou créez une catégorie via <strong>Categories → Nouvelle Categorie</strong>.</li>
+        <li>Sélectionnez la catégorie créée dans la liste.</li>
+        <li>Créez un nouvel arrivage avec <strong>Arrivage → Nouveau</strong>.</li>
+        <li>Remplissez le formulaire d’arrivage : catégorie, nom de l’arrivage, devise, pays d’origine et, si besoin, une image associée.</li>
+        <li>Une fois l’arrivage créé, sélectionnez-le dans la liste pour voir les articles correspondants.</li>
+      </ol>
+      <p>Après la première saisie, l’application conserve la structure des catégories et arrivages pour les sessions suivantes.</p>
+    </div>
+
+    <div class="section">
+      <h2>6 — Description des fonctionnalités</h2>
+      <h3>6.1 Menu Categories</h3>
+      <ul>
+        <li><strong>Nouvelle Categorie</strong> : crée une nouvelle catégorie de produits.</li>
+        <li><strong>Supprimer une categorie</strong> et <strong>Modifier une categorie</strong> sont désactivés dans cette version.</li>
+      </ul>
+
+      <h3>6.2 Menu Arrivage</h3>
+      <ul>
+        <li><strong>Nouveau</strong> : ouvre un formulaire pour ajouter un nouveau lot d’arrivage.</li>
+        <li><strong>Supprimer</strong> : supprime un arrivage existant sélectionné.</li>
+        <li><strong>Modifier</strong> : modifie un arrivage sélectionné lorsque l’option est disponible.</li>
+      </ul>
+
+      <h3>6.3 Menu Rapports</h3>
+      <ul>
+        <li><strong>Livrés du...au...</strong> : génère un rapport de livraisons sur une période.</li>
+        <li><strong>En cours de livraison</strong> : permet de filtrer les livraisons non terminées par catégorie, par arrivage, par article ou tous les articles.</li>
+        <li><strong>Livrés</strong> : affiche les articles déjà livrés par catégorie, par arrivage ou tous.</li>
+        <li><strong>Tous les arrivages</strong> : affiche l’état complet de tous les arrivages, livrés et en cours.</li>
+      </ul>
+
+      <h3>6.4 Ajout d’articles</h3>
+      <p>Dans l’espace principal, chaque arrivage est lié à un tableau d’articles. Pour ajouter un article :</p>
+      <ul>
+        <li>Sélectionnez une catégorie.</li>
+        <li>Sélectionnez un arrivage dans la liste de gauche.</li>
+        <li>Cliquez sur le bouton d’ajout d’article.</li>
+        <li>Renseignez la description, la quantité, le poids, le prix unitaire, et les informations de TVA ou transport si besoin.</li>
+      </ul>
+      <p>Le système calcule automatiquement le reste à livrer et affiche les totaux dans la table.</p>
+
+      <h3>6.5 Modification et suppression d’article</h3>
+      <ul>
+        <li>Sélectionnez une ligne d’article dans le tableau.</li>
+        <li>Utilisez le bouton d’édition pour ouvrir le formulaire de modification.</li>
+        <li>Utilisez le bouton de suppression pour retirer l’article sélectionné.</li>
+      </ul>
+
+      <h3>6.6 Visualisation de documents</h3>
+      <p>Lorsque l’arrivage contient une image ou un document associé, le bouton d’ouverture se déclenche et ouvre le fichier enregistré.</p>
+    </div>
+
+    <div class="section">
+      <h2>7 — Sauvegarde des données</h2>
+      <p>L’application sauvegarde automatiquement les données locales lors des actions suivantes :</p>
+      <ul>
+        <li>Création d’une catégorie.</li>
+        <li>Ajout ou modification d’un arrivage.</li>
+        <li>Ajout, modification ou suppression d’un article.</li>
+      </ul>
+      <p>Les données sont stockées dans un fichier local géré par l’application. Aucune sauvegarde manuelle n’est nécessaire dans l’usage courant.</p>
+      <div class="note">
+        <strong>Conseil :</strong> pour conserver une copie de sécurité, créez une copie du dossier de données de l’application si l’accès au dossier est possible. Le dossier de données se trouve généralement dans le profil utilisateur Windows.</div>
+    </div>
+
+    <div class="section">
+      <h2>8 — Bonnes pratiques</h2>
+      <ul>
+        <li>Créez d’abord les catégories avant de saisir des arrivages.</li>
+        <li>Vérifiez que vous avez sélectionné la bonne catégorie et le bon arrivage avant d’ajouter des articles.</li>
+        <li>Utilisez des noms clairs et cohérents pour les arrivages et les articles.</li>
+        <li>Ne fermez pas l’application pendant un enregistrement en cours.</li>
+        <li>Faites régulièrement une copie du dossier des données si vous utilisez l’application en production.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9 — Support technique</h2>
+      <p>En cas de problème :</p>
+      <ul>
+        <li>Redémarrez l’application et réessayez.</li>
+        <li>Vérifiez que vous utilisez la dernière version du fichier <code>.exe</code>.</li>
+        <li>Si l’application ne s’ouvre pas, fermez les instances ouvertes et relancez le fichier.</li>
+        <li>Si vous recevez une erreur, notez le message exact et contactez le support.</li>
+      </ul>
+      <p>Recommandation de message à transmettre :</p>
+      <ul>
+        <li>Nom de l’application : <strong>Mon Arrivage</strong></li>
+        <li>Action effectuée (ex. : création d’un arrivage, génération d’un rapport)</li>
+        <li>Texte ou capture d’écran du message d’erreur</li>
+      </ul>
+      <p>Si nécessaire, demandez à votre administrateur de vérifier les permissions d’écriture sur le dossier de données de l’utilisateur.</p>
+    </div>
+
+    <div class="section">
+      <h2>10 — Résumé</h2>
+      <p>Mon Arrivage est une application simple à utiliser depuis un exécutable Windows. Suivez les étapes de ce guide pour démarrer, enregistrer vos arrivages, consulter les états de livraison et générer des rapports rapidement.</p>
+      <p>Pour toute question, gardez à portée le nom du programme et le message d’erreur affiché.</p>
+    </div>
+  </div>
+</body>
+</html>

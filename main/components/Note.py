@@ -1,9 +1,8 @@
-from PyQt6.QtWidgets import (QTextEdit, QToolButton, QVBoxLayout, QWidget, QHBoxLayout, QDialog)
+from PyQt6.QtWidgets import (QTextEdit, QToolButton, QVBoxLayout, QHBoxLayout, QDialog)
 from PyQt6.QtGui import QFont, QIcon
 from PyQt6.QtCore import Qt
 from resource import resource_path
-from main.config import (load_font, GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, BACKGROUND_COLOR, SAVE_BTN_BG, 
-                         SAVE_BTN_BG_HOVER, DANGER_BTN_BG, DANGER_BTN_BG_HOVER)
+from main.config import (load_font, BACKGROUND_COLOR, SAVE_BTN_BG, SAVE_BTN_BG_HOVER)
 from main.utils.DbOperation import DBOperation
 
 class NoteWidget(QTextEdit):

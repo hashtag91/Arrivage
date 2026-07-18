@@ -6,7 +6,6 @@ from main.components.Table import TableComponent
 from main.config import load_font
 import os
 from logger_config import logger
-from resource import resource_path
 from main.utils.constants import APP_DIR
 from main.config import (GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, GLASSMORPHISM_BORDER_RADIUS)
 

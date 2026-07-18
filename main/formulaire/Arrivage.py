@@ -1,6 +1,6 @@
 from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QComboBox, QLineEdit, QToolButton, QMessageBox, QFrame
 from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtGui import QFont, QIcon, QCursor
+from PyQt6.QtGui import QIcon, QCursor
 from main.config import BTN_COLOR, load_font, BACKGROUND_COLOR, GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, load_font
 from main.utils.DbOperation import DBOperation
 from main.components.ImagePicker import ImagePicker
@@ -33,7 +33,7 @@ class ArrivageForm(QDialog):
 
         self.db = DBOperation(self.db_file)
 
-        self.setFixedSize(QSize(500,300))
+        self.setFixedSize(QSize(500,350))
         self.setWindowTitle("Ajouter un nouvel arrivage")
         self.setStyleSheet(f"""
                         QDialog{{

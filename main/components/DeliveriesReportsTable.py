@@ -1,10 +1,10 @@
 import os
 
-from PyQt6.QtWidgets import (QDialog, QHBoxLayout, QHeaderView, QTableWidgetItem, QTableWidgetItem, QVBoxLayout, 
+from PyQt6.QtWidgets import (QDialog, QHBoxLayout, QTableWidgetItem, QTableWidgetItem, QVBoxLayout, 
                              QLabel, QToolButton, QFileDialog, QMessageBox)
 from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtGui import QIcon
-from main.config import BACKGROUND_COLOR, TEXT_COLOR, load_font
+from main.config import BACKGROUND_COLOR, load_font
 from main.components.Table import TableComponent
 from resource import resource_path
 from main.utils.PrintFunction import preview_table

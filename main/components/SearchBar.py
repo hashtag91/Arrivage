@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLineEdit
-from main.config import load_font, GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, GLASSMORPHISM_BORDER_RADIUS
+from main.config import load_font, GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER
 
 class Search(QFrame):
     def __init__(self, parent = ...):

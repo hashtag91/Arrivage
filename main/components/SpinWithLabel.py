@@ -1,5 +1,4 @@
 from PyQt6.QtWidgets import QFrame, QSpinBox, QLabel, QHBoxLayout
-from PyQt6.QtGui import QFont
 from main.config import load_font
 
 class SpinWithLabel(QFrame):

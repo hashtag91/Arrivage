@@ -1,6 +1,6 @@
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, QToolButton, QLineEdit, QPushButton)
-from PyQt6.QtCore import Qt, QSize
-from PyQt6.QtGui import QFont, QIcon, QCursor
+from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QPushButton)
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon, QCursor
 from main.components.Date import DatePickerFrame
 from resource import resource_path
 from main.config import BACKGROUND_COLOR, TEXT_COLOR, BTN_COLOR, BTN_HOVER_COLOR

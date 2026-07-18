@@ -3,9 +3,7 @@ from PyQt6.QtGui import QFont, QCursor, QIcon
 from PyQt6.QtCore import Qt, QSize
 from main.components.Date import DatePickerFrame
 from main.components.SpinWithLabel import SpinWithLabel
-from main.components.Button import Button
 from main.utils.DbOperation import DBOperation
-import os
 from logger_config import logger
 from resource import resource_path
 
@@ -23,7 +21,7 @@ class Delivery(QDialog):
         self.refresh_articles = refresh_articles
         self.new_delivery_btn = new_delivery_btn
 
-        self.setWindowIcon(QIcon(resource_path("main/icons/logo.jpeg")))
+        self.setWindowIcon(QIcon(resource_path("main/icons/logo.png")))
 
         self.db = DBOperation(self.db_file)
 

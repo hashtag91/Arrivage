@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QHeaderView, QStackedWidget,QMainWindow, QDialog
+from PyQt6.QtWidgets import QHeaderView, QMessageBox, QStackedWidget,QMainWindow, QDialog
 from PyQt6.QtGui import QAction, QIcon
 
 from main.components.FromTo import FromToDialog
@@ -37,8 +37,13 @@ class mainWin(QMainWindow):
         #Menu
         menu_categorie = menuBar.addMenu("Categories") # type: ignore
         menu_arrivage = menuBar.addMenu("Arrivage") # type: ignore
-        menu_reports = menuBar.addMenu("Rapports") # pyright: ignore[reportOptionalMemberAccess]
-        menu_aide = menuBar.addMenu("Aide") # pyright: ignore[reportOptionalMemberAccess]
+        menu_reports = menuBar.addMenu("Rapports") 
+        menu_aide = menuBar.addMenu("Aide")
+
+        guide_action = QAction("Guide d'utilisateur", self)
+        guide_action.triggered.connect(self.help_slot)
+
+        menu_aide.addAction(guide_action)
 
         #Menu actions
         new_action = QAction("Nouveau", self)
@@ -227,4 +232,14 @@ class mainWin(QMainWindow):
         parent.accept()
         d = Details("Articles livrés par arrivage", f"Les livraisons de l'arrivage <b>{arrivage}</b>", df.sort_values(by="NOM", ascending=True))
         d.exec()
-
+    def help_slot(self):
+        help_file = resource_path("USER_GUIDE_EXE.html")
+        if os.path.exists(help_file):
+            os.startfile(help_file)
+        else:
+            QMessageBox.warning(
+                self,
+                "Fichier d'aide introuvable",
+                "Le fichier d'aide n'a pas été trouvé. Veuillez vérifier l'installation de l'application."
+            )
+            logger.error(f"Le fichier d'aide n'a pas été trouvé : {help_file}")

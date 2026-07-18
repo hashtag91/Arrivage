@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QFrame, QLineEdit, QToolButton, QHBoxLayout, QFileDialog
 from PyQt6.QtGui import QIcon, QCursor
 from PyQt6.QtCore import Qt
-from main.config import GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, BTN_COLOR, BTN_HOVER_COLOR, load_font
+from main.config import GLASSMORPHISM_BACKGROUND_COLOR, load_font
 import os
 from resource import resource_path
 

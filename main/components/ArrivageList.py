@@ -7,7 +7,6 @@ from main.config import (GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BACKGROUN
 from main.utils.DbOperation import DBOperation
 from logger_config import logger
 import numpy as np
-import pandas as pd
 
 class ArrivageList(QFrame):
     def __init__(self, db_file:str, categorieCombo:QComboBox):

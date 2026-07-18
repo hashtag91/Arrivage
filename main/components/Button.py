@@ -1,7 +1,6 @@
 from PyQt6.QtWidgets import QToolButton
 from PyQt6.QtGui import QIcon, QCursor, QFont
 from PyQt6.QtCore import Qt, QSize
-from main.config import load_font
 
 class Button(QToolButton):
     def __init__(self, name:str="", texte:str="", icone=None, 
