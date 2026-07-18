@@ -4,8 +4,8 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import Qt, QDate, QSize
 from PyQt6.QtGui import QFont, QIcon, QCursor
-from resource import resource_path
-from main.config import GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER, GLASSMORPHISM_BORDER_RADIUS
+from resource import resource_path # type: ignore
+from main.config import GLASSMORPHISM_BACKGROUND_COLOR, GLASSMORPHISM_BORDER
 
 
 class DatePickerFrame(QFrame):

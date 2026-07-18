@@ -24,7 +24,7 @@ class ArrivageEdit(QDialog):
         self.setLayout(self.main_layout)
     def setupUi(self):
         cats = DBOperation(self.db_file).retrieve_categories()
-        cats = [cat[0] for cat in cats]
+        cats = [cat[0] for cat in cats] # type: ignore
         self.categories = CategoryCombo(cats)
         self.main_layout.addWidget(self.categories)
 
@@ -37,12 +37,12 @@ class ArrivageEdit(QDialog):
     def refresh_table(self):
         try:
             categorie = self.categories.currentText()
-            arrivages = list(DBOperation(self.db_file).retrieve_arrivage(categorie))
+            arrivages = list(DBOperation(self.db_file).retrieve_arrivage(categorie)) # type: ignore
             self.table.setRowCount(len(arrivages))
             for i, arrivage in enumerate(reversed(arrivages)):
-                self.table.setItem(i, 0, QTableWidgetItem(arrivage[0]))
+                self.table.setItem(i, 0, QTableWidgetItem(arrivage[0])) # type: ignore
                 edit_btn = QPushButton("Edit")
-                edit_btn.clicked.connect(lambda _, a=arrivage[0]: self.edit_arrivage(a))
+                edit_btn.clicked.connect(lambda _, a=arrivage[0]: self.edit_arrivage(a)) # type: ignore
                 self.table.setCellWidget(i, 1, edit_btn)
         except Exception as e:
             logger.error(f"Error refreshing arrivage edit table: {e}")

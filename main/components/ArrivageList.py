@@ -96,9 +96,9 @@ class ArrivageList(QFrame):
     def refreshList_function(self):
         try:
             categorie = self.categorieCombo.currentText()
-            arrivages = list(DBOperation(self.db_file).retrieve_arrivage(categorie))
+            arrivages = list(DBOperation(self.db_file).retrieve_arrivage(categorie)) # type: ignore
             self.list.clear()
-            self.addItem_function([i[0] for i in reversed(arrivages)])
+            self.addItem_function([i[0] for i in reversed(arrivages)]) # type: ignore
             self.list.setCurrentItem(self.list.item(0))
         except Exception as e:
             logger.error(f"Error refreshing arrivage list: {e}")
