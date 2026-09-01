@@ -55,4 +55,8 @@ class CategoryCombo(QComboBox):
                 selection-background-color: #0d6efd;
                 selection-color: white;
             }}
+
+            QComboBox:disabled {{
+                color: gray;
+            }}
             """)

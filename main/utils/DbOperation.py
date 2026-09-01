@@ -42,6 +42,24 @@ class DBOperation():
             logger.error(f"Une erreur est survenue lors de la récuperation des arrivages: {e}")
         finally:
             conn.close()
+    def update_arrivage(self, categorie:str, arrivage:str, new_name:str):
+        conn = sqlite3.connect(self.db_file)
+        cur = conn.cursor()
+        try:
+            req = """UPDATE arrivages SET name=? WHERE categorie_name=? AND name=?"""
+            req1 = """UPDATE articles SET arrivage=? WHERE categorie_name=? AND arrivage=?"""
+            req2 = """UPDATE delivery SET arrivage_name=? WHERE categorie_name=? AND arrivage_name=?"""
+            req3 = """UPDATE note SET arrivage_name=? WHERE categorie_name=? AND arrivage_name=?"""
+            cur.execute(req, (new_name, categorie, arrivage,))
+            cur.execute(req1, (new_name, categorie, arrivage,))
+            cur.execute(req2, (new_name, categorie, arrivage,))
+            cur.execute(req3, (new_name, categorie, arrivage,))
+            conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"Une erreur est survenue lors de la modification de l'arrivage: {e}")
+        finally:
+            conn.close()
     def retrieve_arrivage_origin(self, categorie:str, arrivage_name:str):
         conn = sqlite3.connect(self.db_file)
         cur = conn.cursor()
@@ -333,12 +351,12 @@ class DBOperation():
         finally:
             conn.close()
     
-    def status_query(self, arrivage):
+    def status_query(self, arrivage, categorie):
         conn = sqlite3.connect(self.db_file)
         try:
             cur = conn.cursor()
-            req = "SELECT remain FROM articles WHERE arrivage=?"
-            cur.execute(req, (arrivage,))
+            req = "SELECT remain FROM articles WHERE arrivage=? AND categorie_name=?"
+            cur.execute(req, (arrivage, categorie,))
             data = cur.fetchall()
             return data
         except Exception as e:

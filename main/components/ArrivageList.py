@@ -67,7 +67,7 @@ class ArrivageList(QFrame):
         self.refreshList_function()
     def addItem_function(self,texte):
         if type(texte) == str:
-            remains = DBOperation(self.db_file).status_query(texte)
+            remains = DBOperation(self.db_file).status_query(texte, self.categorieCombo.currentText())
             arr = np.array(remains)
             self.list.addItem(texte)
 
@@ -86,7 +86,7 @@ class ArrivageList(QFrame):
             #self.list.addItems(texte)
 
     def status_retrieve(self, texte):
-        remains = DBOperation(self.db_file).status_query(texte)
+        remains = DBOperation(self.db_file).status_query(texte, self.categorieCombo.currentText())
 
         if not remains:
             return False

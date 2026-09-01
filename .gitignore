@@ -28,3 +28,4 @@ dist/
 
 # Variables d'environnement
 .env
+*.spec

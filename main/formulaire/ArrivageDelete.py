@@ -60,11 +60,13 @@ class ArrivageDelete(QDialog):
         self.main_layout.addLayout(btn_layout)
         self.delete_btn.clicked.connect(self.delete_arrivage)
     def delete_arrivage(self):
-        delete = DBOperation(self.db_file).delete_arrivage(self.arrivages_combo.currentText(), self.categories_combo.currentText())
-        if delete == True:
-            QMessageBox.information(self, "Succès", "Arrivage supprimé avec succès.")
-            self.refresh_func()
-            self.close()
+        d = QMessageBox.question(self, "Confirmation", f"Êtes-vous sûr de vouloir supprimer l'arrivage '{self.arrivages_combo.currentText()}' de la catégorie '{self.categories_combo.currentText()}' ?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if d == QMessageBox.StandardButton.Yes:
+            delete = DBOperation(self.db_file).delete_arrivage(self.arrivages_combo.currentText(), self.categories_combo.currentText())
+            if delete == True:
+                QMessageBox.information(self, "Succès", "Arrivage supprimé avec succès.")
+                self.refresh_func()
+                self.close()
     def category_change(self):
         cat = self.categories_combo.currentText()
         self.arrivages_combo.clear()

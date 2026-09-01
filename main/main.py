@@ -2,6 +2,7 @@ from PyQt6.QtWidgets import QHeaderView, QMessageBox, QStackedWidget,QMainWindow
 from PyQt6.QtGui import QAction, QIcon
 
 from main.components.FromTo import FromToDialog
+from main.components.BackupLoadingProgress import AnimatedLoadingProgress
 from .pages import page1
 from main.formulaire.Arrivage import ArrivageForm
 from main.formulaire.ArrivageDelete import ArrivageDelete
@@ -9,6 +10,7 @@ from main.formulaire.NewCategory import NewCategory
 from main.components.DeliveriesReportsTable import Details
 from main.utils.DbOperation import DBOperation
 from main.formulaire.ParCategory import ByCategory
+from main.formulaire.Arrivage import ArrivageForm
 import os
 from logger_config import logger
 from resource import resource_path
@@ -38,6 +40,7 @@ class mainWin(QMainWindow):
         menu_categorie = menuBar.addMenu("Categories") # type: ignore
         menu_arrivage = menuBar.addMenu("Arrivage") # type: ignore
         menu_reports = menuBar.addMenu("Rapports") 
+        menu_sauvegarde = menuBar.addMenu("Sauvegarde/Restauration")
         menu_aide = menuBar.addMenu("Aide")
 
         guide_action = QAction("Guide d'utilisateur", self)
@@ -51,6 +54,7 @@ class mainWin(QMainWindow):
         delete_action = QAction("Supprimer", self)
         delete_action.triggered.connect(self.delete_arrivage_slot)
         edit_action = QAction("Modifier", self)
+        edit_action.triggered.connect(self.edit_arrivage_slot)
         arrivage_actions = [new_action, delete_action, edit_action]
         menu_arrivage.addActions(arrivage_actions) # type: ignore
 
@@ -62,6 +66,15 @@ class mainWin(QMainWindow):
         cat_edit_action.setDisabled(True)
         cat_actions = [cat_new_action, cat_delete_action, cat_edit_action]
         menu_categorie.addActions(cat_actions) # pyright: ignore[reportOptionalMemberAccess]
+
+        online_backup_action = QAction("Sauvegarde en ligne", self)
+        online_backup_action.setDisabled(True)
+        offline_backup_action = QAction("Sauvegarde hors ligne", self)
+        offline_backup_action.triggered.connect(lambda: self.start_backup())
+        restore_action = QAction("Restaurer une sauvegarde", self)
+        restore_action.triggered.connect(lambda: self.start_restore())
+        backup_actions = [online_backup_action, offline_backup_action, restore_action]
+        menu_sauvegarde.addActions(backup_actions) # type: ignore
 
         report_action1 = menu_reports.addAction("Livrés du...au...")
         report_action1.triggered.connect(self.livres_from_to_slot)
@@ -93,6 +106,37 @@ class mainWin(QMainWindow):
     def delete_arrivage_slot(self):
         d = ArrivageDelete(self.db_file, self.stack.page1.arrivage_list.refreshList_function)
         d.exec()
+    def edit_arrivage_slot(self):
+        categorie = self.stack.page1.categories.currentText()
+        arr_item = self.stack.page1.arrivage_list.list.currentItem()
+        arr_widget = self.stack.page1.arrivage_list.list.itemWidget(arr_item) if arr_item else None
+        arrivage = arr_widget.name_label.text() if arr_widget else ""
+        print(categorie, arrivage)
+        if categorie and arrivage:
+            d = ArrivageForm(self.db_file, self.stack.page1.arrivage_list.refreshList_function)
+            d.setWindowTitle(f"Modifier l'arrivage {arrivage}")
+            d.categories_combo.setCurrentText(categorie)
+            d.arrivage_name.setText(arrivage)
+            d.money.setDisabled(True)
+            d.origin.setDisabled(True)
+            d.image_picker.btn.setDisabled(True)
+            d.save_btn.clicked.disconnect()
+            d.save_btn.clicked.connect(lambda: self.edit_arrivage_confirm(categorie, arrivage, d.arrivage_name.text(), d))
+            d.exec()
+
+    def edit_arrivage_confirm(self, categorie:str, arrivage:str, new_arrivage:str, d:QDialog):
+        if not new_arrivage:
+            QMessageBox.critical(self, "Erreur", "Veuillez entrer le nom de l'arrivage")
+            return
+        if new_arrivage == arrivage:
+            QMessageBox.information(self, "Information", "Aucun changement n'a été effectué")
+            return
+        update = DBOperation(self.db_file).update_arrivage(categorie, arrivage, new_arrivage)
+        if update:
+            d.accept()
+            QMessageBox.information(self, "Succès", f"L'arrivage {arrivage} a été modifié en {new_arrivage}")
+            self.stack.page1.arrivage_list.refreshList_function()
+
     def new_categorie_slot(self):
         d = NewCategory(self.db_file, self.stack.page1.categories)
         d.setWindowIcon(QIcon(resource_path("main/icons/logo.png")))
@@ -243,3 +287,16 @@ class mainWin(QMainWindow):
                 "Le fichier d'aide n'a pas été trouvé. Veuillez vérifier l'installation de l'application."
             )
             logger.error(f"Le fichier d'aide n'a pas été trouvé : {help_file}")
+    ########################################################################
+    #                               BACKUP                                 #
+    ########################################################################
+    def start_backup(self):
+        from main.components.BackupLoadingProgress import AnimatedLoadingProgress
+
+        d = AnimatedLoadingProgress(self, "Sauvegarde en cours", "Veuillez patienter pendant la sauvegarde...")
+        d.show()
+    def start_restore(self):
+        from main.components.RestoreLoadingProgress import AnimatedLoadingProgress
+
+        d = AnimatedLoadingProgress(self, "Restauration en cours", "Veuillez patienter pendant la restauration...")
+        d.show()

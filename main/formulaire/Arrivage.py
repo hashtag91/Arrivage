@@ -8,7 +8,7 @@ from main.components.CategoryCombo import CategoryCombo
 import os
 import shutil
 from logger_config import logger
-from resource import resource_path
+from resource import resource_path # type: ignore
 from pathlib import Path
 import json
 

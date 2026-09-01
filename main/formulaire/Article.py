@@ -20,7 +20,7 @@ with open(config_path, 'r') as file:
 devise_mapping = config.get("change", {})
 devise_by_country = {"dubaï": "dirham", "chine": "yuan", "autres":"n/a"}
 transport_cost = config.get("transport_cost", {})
-transport_cost_by_country = {"dubaï": transport_cost.get("dubai", 0), 
+transport_cost_by_country = {"dubaï": transport_cost.get("dubai", 9000), 
                              "chine": transport_cost.get("chine", 0), 
                              "autres": transport_cost.get("autres", 0)}
 tva_mapping = config.get("tva",{})
