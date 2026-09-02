@@ -60,11 +60,43 @@ class ArrivageDelete(QDialog):
         self.main_layout.addLayout(btn_layout)
         self.delete_btn.clicked.connect(self.delete_arrivage)
     def delete_arrivage(self):
-        d = QMessageBox.question(self, "Confirmation", f"Êtes-vous sûr de vouloir supprimer l'arrivage '{self.arrivages_combo.currentText()}' de la catégorie '{self.categories_combo.currentText()}' ?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-        if d == QMessageBox.StandardButton.Yes:
-            delete = DBOperation(self.db_file).delete_arrivage(self.arrivages_combo.currentText(), self.categories_combo.currentText())
-            if delete == True:
-                QMessageBox.information(self, "Succès", "Arrivage supprimé avec succès.")
+        dialog = QMessageBox(self)
+        dialog.setWindowTitle("Confirmation")
+        dialog.setText(
+            f"Êtes-vous sûr de vouloir supprimer cet arrivage ?"
+        )
+        dialog.setIcon(QMessageBox.Icon.Question)
+        dialog.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+
+        dialog.setStyleSheet(f"""
+            QMessageBox {{
+                background-color: {BACKGROUND_COLOR};
+                color: white;
+            }}
+            QMessageBox QLabel {{
+                color: white;
+                font-size: 14px;
+            }}
+            QPushButton {{
+                background-color: rgba(255, 255, 255, 30);
+                color: white;
+                border: 1px solid rgba(255, 255, 255, 80);
+                border-radius: 8px;
+                padding: 8px 20px;
+                min-width: 80px;
+            }}
+            QPushButton:hover {{
+                background-color: rgba(255, 255, 255, 50);
+            }}
+        """)
+        reply = dialog.exec()
+        if reply == QMessageBox.StandardButton.Yes:
+            if DBOperation(self.db_file).delete_arrivage(self.arrivages_combo.currentText(), self.categories_combo.currentText()):
+                QMessageBox.information(
+                    self,
+                    "Succès",
+                    "Arrivage supprimé avec succès."
+                )
                 self.refresh_func()
                 self.close()
     def category_change(self):

@@ -131,7 +131,7 @@ class AnimatedLoadingProgress(QDialog):
         # =========================
 
         self.thread = RestoreThread(
-            zip_file=self.destination_zip[0],
+            zip_file=self.destination_zip,
             destination=APP_DIR
         )  # type: ignore
 

@@ -241,7 +241,7 @@ class DBOperation():
         conn = sqlite3.connect(self.db_file)
         try:
             cur = conn.cursor()
-            req = """SELECT name, quantity, categorie_name, arrivage, remain FROM articles 
+            req = """SELECT name, remain, categorie_name, arrivage FROM articles 
                 WHERE categorie_name=? AND arrivage=? AND remain > 0"""
             cur.execute(req, (cat, arrivage))
             data = cur.fetchall()

@@ -124,9 +124,7 @@ class RestoreThread(QThread):
         self.destination = destination
 
     def run(self):
-
         try:
-
             with zipfile.ZipFile(self.zip_file, "r") as zip_ref:
 
                 files = zip_ref.infolist()
@@ -135,9 +133,7 @@ class RestoreThread(QThread):
                 if total_files == 0:
                     self.progress.emit(100)
                     return
-
                 for index, file_info in enumerate(files, start=1):
-
                     self.message.emit("Construction du chemin...")
                     # Sécurité contre les chemins dangereux
                     file_path = os.path.abspath(
@@ -146,10 +142,7 @@ class RestoreThread(QThread):
                             file_info.filename
                         )
                     )
-
-                    destination = os.path.abspath(
-                        self.destination
-                    )
+                    destination = os.path.abspath(self.destination)
                     self.message.emit(f"Extraction de {file_info.filename}...")
                     if not file_path.startswith(
                         destination + os.sep
@@ -162,32 +155,20 @@ class RestoreThread(QThread):
 
                     # Créer le dossier si nécessaire
                     if file_info.is_dir():
-
                         os.makedirs(
                             file_path,
                             exist_ok=True
                         )
-
-
-
                     else:
-
                         os.makedirs(
                             os.path.dirname(file_path),
                             exist_ok=True
                         )
-
                         with zip_ref.open(file_info) as source:
                             with open(file_path, "wb") as target:
                                 target.write(source.read())
-
                     # Progression
-                    percentage = int(
-                        index * 100 / total_files
-                    )
-
+                    percentage = int(index * 100 / total_files)
                     self.progress.emit(percentage)
-
         except Exception as exc:
-
             self.error.emit(str(exc))

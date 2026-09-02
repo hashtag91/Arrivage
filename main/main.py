@@ -86,7 +86,7 @@ class mainWin(QMainWindow):
         delivery_by_cat = report_action2.addAction("Par Categorie")
         delivery_by_cat.triggered.connect(self.delivered_by_category_slot)
         delivery_by_arrivage = report_action2.addAction("Par Arrivage")
-        delivery_by_arrivage.triggered.connect(self.delivered_by_arrivage_slot)
+        delivery_by_arrivage.triggered.connect(self.delivering_by_arrivage_slot)
         delivery_by_article = report_action2.addAction("Par Article")
         delivery_by_article.triggered.connect(self.delivered_by_article_slot)
         deliveries_all = report_action2.addAction("Tous les articles")
@@ -162,7 +162,7 @@ class mainWin(QMainWindow):
         )
         d.exec()
         
-    def delivered_by_arrivage_slot(self):
+    def delivering_by_arrivage_slot(self):
         d = ByCategory("Livraison en cours par Arrivage",
                        "Veuillez entrer le nom de la catégorie et de arrivage pour générer le rapport",
                        self.db_file,
@@ -250,7 +250,7 @@ class mainWin(QMainWindow):
         
     def delivering_by_arrivage_generate(self, categorie:str, arrivage:str, parent:QDialog):
         data = DBOperation(self.db_file).retrieve_delivering_by_arrivage(categorie, arrivage)
-        df = pd.DataFrame(data=data, columns=["NOM","QUANTITE","CATEGORIE","ARRIVAGE","NON LIVRE"])
+        df = pd.DataFrame(data=data, columns=["NOM","NON LIVRE","CATEGORIE","ARRIVAGE"])
         parent.accept()
         d = Details("Livraison en cours par Arrivage", f"Les articles non livrés de l'arrivage {arrivage}", df.sort_values(by="NOM", ascending=True))
         d.table.header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
